@@ -73,7 +73,7 @@
     },
     "dependencies": {
         "dotenv": "^18.0.0",
-        "inquirer": "^14.0.0"
+        "inquirer": "^15.0.0"
     },
     "overrides": {
         "adm-zip": "^0.6.1",
