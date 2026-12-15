@@ -24,7 +24,7 @@ export const serveMockContractCreatorSelector = async () => {
     const mockContractsList: string[] = MockContractsList.map((file: IMockContractsList) => file.name)
     const mockContractSelected: MockContractChoiceAnswer = await inquirer.prompt<MockContractChoiceAnswer>([
         {
-            type: 'list',
+            type: 'select',
             name: 'mockContract',
             message: 'Select a mock contract',
             choices: [ALL_MOCK_CONTRACTS, ...mockContractsList]
@@ -40,14 +40,14 @@ export const serveMockContractCreatorSelector = async () => {
     const mockContractDetailSelector = []
     if (mockContractsSelectedDetail.some((file: IMockContractsList) => file.deploymentScript !== undefined))
         mockContractDetailSelector.push({
-            type: 'list',
+            type: 'select',
             name: 'mockDeploymentScript',
             message: 'Create a deployment script for ' + subject,
             choices: ['yes', 'no']
         })
     if (mockContractsSelectedDetail.some((file: IMockContractsList) => file.testScript !== undefined))
         mockContractDetailSelector.push({
-            type: 'list',
+            type: 'select',
             name: 'mockTestScript',
             message: 'Create a test script for ' + subject,
             choices: ['yes', 'no']
@@ -58,7 +58,7 @@ export const serveMockContractCreatorSelector = async () => {
         fs.existsSync('foundry.toml')
     )
         mockContractDetailSelector.push({
-            type: 'list',
+            type: 'select',
             name: 'mockTestContractFoundry',
             message: 'Create a Foundry test contract for ' + subject,
             choices: ['yes', 'no']

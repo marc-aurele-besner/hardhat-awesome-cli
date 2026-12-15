@@ -34,7 +34,7 @@ export const serveFileListSelector = async (
         if (subPath) filesList.push(goBackChoice)
         const fileSelected: FileSelectionAnswer = await inquirer.prompt<FileSelectionAnswer>([
             {
-                type: 'list',
+                type: 'select',
                 name: 'file',
                 message: subPath ? message + ' (' + subPath + ')' : message,
                 choices: filesList

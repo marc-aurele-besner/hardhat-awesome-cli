@@ -36,7 +36,7 @@ export const servePackageInstaller = async () => {
     }
     const pluginssSelected: PluginChoiceAnswer = await inquirer.prompt<PluginChoiceAnswer>([
         {
-            type: 'list',
+            type: 'select',
             name: 'plugins',
             message: 'Select a plugin to install',
             choices: hardhatPluginToInstall
@@ -73,7 +73,7 @@ export const servePackageUninstaller = async () => {
     }
     const pluginssSelected: PluginChoiceAnswer = await inquirer.prompt<PluginChoiceAnswer>([
         {
-            type: 'list',
+            type: 'select',
             name: 'plugins',
             message: 'Select a plugin to uninstall',
             choices: hardhatPluginInstalled
