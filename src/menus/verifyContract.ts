@@ -57,7 +57,7 @@ export const serveVerifyContractSelector = async (env: IHreContext) => {
     }
     const networkSelected: NetworkChoiceAnswer = await inquirer.prompt<NetworkChoiceAnswer>([
         {
-            type: 'list',
+            type: 'select',
             name: 'network',
             message: 'Select the network the contract was deployed to',
             choices: activatedChainList
@@ -72,7 +72,7 @@ export const serveVerifyContractSelector = async (env: IHreContext) => {
     if (deployedEntries.length > 0) sourceChoices.unshift(VERIFY_SOURCE_ADDRESS_BOOK)
     const sourceAnswer: VerifyContractSourceAnswer = await inquirer.prompt<VerifyContractSourceAnswer>([
         {
-            type: 'list',
+            type: 'select',
             name: 'source',
             message: 'How do you want to identify the contract?',
             choices: sourceChoices
@@ -85,7 +85,7 @@ export const serveVerifyContractSelector = async (env: IHreContext) => {
         const contractChoices = deployedEntries.map((entry) => entry.name)
         const picked: VerifyContractDeployedAnswer = await inquirer.prompt<VerifyContractDeployedAnswer>([
             {
-                type: 'list',
+                type: 'select',
                 name: 'contractName',
                 message: 'Select a contract from the address book',
                 choices: contractChoices
@@ -110,7 +110,7 @@ export const serveVerifyContractSelector = async (env: IHreContext) => {
 
     const argsAnswer: VerifyContractArgsAnswer = await inquirer.prompt<VerifyContractArgsAnswer>([
         {
-            type: 'list',
+            type: 'select',
             name: 'provideArgs',
             message: 'Do you need to pass constructor arguments?',
             choices: [VERIFY_PROVIDE_ARGS_NO, VERIFY_PROVIDE_ARGS_YES]

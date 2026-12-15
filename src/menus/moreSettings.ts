@@ -23,7 +23,7 @@ export const serveWorkflowBuilder = async () => {
     })
     const workflowSelected: WorkflowChoiceAnswer = await inquirer.prompt<WorkflowChoiceAnswer>([
         {
-            type: 'list',
+            type: 'select',
             name: 'workflowType',
             message: 'Select a workflow to create',
             choices: workflowsList
@@ -42,7 +42,7 @@ export const serveWorkflowBuilder = async () => {
 export const serveMoreSettingSelector = async (env: IHreContext) => {
     const moreSettingsSelected: MoreSettingsAnswer = await inquirer.prompt<MoreSettingsAnswer>([
         {
-            type: 'list',
+            type: 'select',
             name: 'moreSettings',
             message: 'Select a mock contract',
             choices: [

@@ -79,7 +79,7 @@ YP   YP  '8b8' '8d8'  Y88888P '8888Y'  'Y88P'  YP  YP  YP Y88888P      'Y88P' Y8
     )
     const answers: MainMenuAnswer = await inquirer.prompt<MainMenuAnswer>([
         {
-            type: 'list',
+            type: 'select',
             name: 'action',
             message: 'What do you want to do?',
             choices: buildMainOptions

@@ -21,7 +21,7 @@ import type { CustomCommandChoiceAnswer, CustomCommandFormAnswer } from './types
 export const serveCustomCommandManager = async (): Promise<void> => {
     const action = await inquirer.prompt<CustomCommandChoiceAnswer>([
         {
-            type: 'list',
+            type: 'select',
             name: 'customCommand',
             message: 'Custom commands',
             choices: ['Add a custom command', 'Remove a custom command', 'List custom commands']
@@ -58,7 +58,7 @@ export const serveCustomCommandManager = async (): Promise<void> => {
                 message: 'Short description (optional)'
             },
             {
-                type: 'list',
+                type: 'select',
                 name: 'kind',
                 message: 'Command kind',
                 choices: [
@@ -106,7 +106,7 @@ export const serveCustomCommandManager = async (): Promise<void> => {
         }
         const removeChoice = await inquirer.prompt<CustomCommandChoiceAnswer>([
             {
-                type: 'list',
+                type: 'select',
                 name: 'customCommand',
                 message: 'Select a custom command to remove',
                 choices: entries.map((entry) => entry.name)
@@ -133,7 +133,7 @@ export const serveRunCustomCommandSelector = async (): Promise<void> => {
     if (entries.length === 0) return
     const choice = await inquirer.prompt<CustomCommandChoiceAnswer>([
         {
-            type: 'list',
+            type: 'select',
             name: 'customCommand',
             message: 'Select a custom command to run',
             choices: entries.map((entry) => ({

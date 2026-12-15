@@ -17,7 +17,7 @@ import type { ChainListAnswer, CustomChainAnswer, ExcludedFilesAnswer, SettingCh
 export const serveSettingSelector = async (env: IHreContext) => {
     const settingSelected: SettingChoiceAnswer = await inquirer.prompt<SettingChoiceAnswer>([
         {
-            type: 'list',
+            type: 'select',
             name: 'settings',
             message: 'Select a setting',
             choices: [

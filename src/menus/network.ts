@@ -33,7 +33,7 @@ export const serveNetworkSelector = async (
     let commandFlags = ''
     const networkSelected: NetworkChoiceAnswer = await inquirer.prompt<NetworkChoiceAnswer>([
         {
-            type: 'list',
+            type: 'select',
             name: 'network',
             message: 'Select a network',
             choices: activatedChainList
