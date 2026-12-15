@@ -7,7 +7,7 @@ import { PassThrough } from 'stream'
 
 import { serveCustomCommandManager } from '../src/menus/customCommands.ts'
 import { serveFileListSelector } from '../src/menus/fileSelector.ts'
-import type { IFileList } from '../src/types.ts'
+import type { IFileList, IInquirerListField } from '../src/types.ts'
 
 /**
  * Runtime coverage for the `list` -> `select` prompt migration.
@@ -49,12 +49,20 @@ class RealPromptDriver {
     private readonly scripts: (string | string[])[] = []
     private readonly originalPrompt = inquirer.prompt
     private readonly timers: NodeJS.Timeout[] = []
+    private rendered = ''
 
     constructor() {
         // Drain the rendered output so the prompt never blocks on a full
         // buffer, and keep the keypress decoder attached to the input.
-        this.output.on('data', () => {})
+        this.output.on('data', (chunk: Buffer) => {
+            this.rendered += chunk.toString('utf8')
+        })
         this.promptModule = createPromptModule({ input: this.input, output: this.output })
+    }
+
+    /** Everything the prompt rendered so far. */
+    renderedOutput(): string {
+        return this.rendered
     }
 
     /** Queue the keystrokes replayed into the next `inquirer.prompt` call. */
@@ -167,6 +175,26 @@ describe('menus/select prompt', function () {
         const selected = await serveFileListSelector('Select a test', async () => [file])
 
         expect(selected).to.deep.equal(file)
+    })
+
+    it('Keeps the main-menu entries that carry a disabled reason selectable', async function () {
+        // The top-level menu builds its choices from `IInquirerListField`
+        // objects — `{ name, disabled }` with no `value`. `select` has to
+        // resolve those to the entry's name, and the disabled entries must
+        // stay unselectable while still being shown with their reason.
+        const entries: IInquirerListField[] = [
+            { name: 'Run tests', disabled: "We can't run tests without a test/ directory" },
+            { name: 'Run scripts' }
+        ]
+        driver.queue('\n')
+        driver.install()
+
+        const answers = await (inquirer as any).prompt([
+            { type: 'select', name: 'action', message: 'm', choices: entries }
+        ])
+
+        expect(answers.action).to.equal('Run scripts')
+        expect(driver.renderedOutput()).to.include("We can't run tests without a test/ directory")
     })
 
     it('Stores the default command kind when the user accepts it', async function () {
