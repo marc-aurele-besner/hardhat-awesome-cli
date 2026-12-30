@@ -76,7 +76,7 @@
         "inquirer": "^16.0.0"
     },
     "overrides": {
-        "adm-zip": "^0.6.1",
+        "adm-zip": "^0.7.0",
         "brace-expansion": "^5.0.12",
         "js-yaml": "^5.4.1",
         "read-yaml-file": {
